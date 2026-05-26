@@ -92,6 +92,28 @@ data "meshguard_agents" "all" {
 data "meshguard_policies" "all" {}
 ```
 
+## Regulated Deployment Example
+
+The `examples/regulated-industries` bootstrap shows how to manage HIPAA, FedRAMP Moderate, and FINRA agent-governance configuration with the existing provider resources:
+
+- `meshguard_agent` for regulated production agents with owner, environment, data classification, evidence profile, and archive metadata.
+- `meshguard_policy` for policy-as-code bundles.
+- `meshguard_alert_channel` for compliance and security alert routing.
+
+Run the example with environment variables or a local `terraform.tfvars` file:
+
+```bash
+cd examples/regulated-industries
+terraform init
+terraform plan \
+  -var='meshguard_gateway_url=https://gw.meshguard.app' \
+  -var='meshguard_admin_token=msat_...' \
+  -var='security_webhook_url=https://hooks.example/security' \
+  -var='security_webhook_secret=change-me'
+```
+
+For regulated evidence, retain the Terraform plan, apply transcript, policy files, and resulting policy digests with the MeshGuard evidence bundle for the reporting period.
+
 ## Development
 
 ```bash
